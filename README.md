@@ -41,7 +41,7 @@ Architecture for syncthing repo
 #### Default value
 
 ```YAML
-syncthing_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+syncthing_arch: "{{ {'x86_64': 'amd64', 'i386': 'i386', 'i686': 'i386', 'aarch64': 'arm64', 'arm64': 'arm64', 'armv5tel': 'armel', 'armv6l': 'armel', 'armv7l': 'armhf'}.get(ansible_facts['architecture'], 'amd64') }}"
 ```
 
 ### syncthing_extra_users
